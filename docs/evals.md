@@ -272,9 +272,41 @@ CADENZA_EVAL_API_KEY=… npm run eval -- --preset anthropic --model <id> --lang 
 CADENZA_EVAL_API_KEY=… npm run eval -- --preset anthropic --model <id> --lang en --languages en-US,pt-BR --concurrency 4
 ```
 
-Results: **not run yet.** No provider key or local model server is available where this
-change was written. Until these numbers are recorded here, no language besides English
-should be offered to users.
+Results, 2026-12-01, `claude-haiku-5-5` (Anthropic), prompt v6, explanations off, no goals,
+4 requests at a time:
+
+| Set   | Selected               | Samples | Correctness precision | Overall precision | Clean false positives / 500 words | Correctness found / fixed | Clarity | Style | Tone | p50 / p95     |
+| ----- | ---------------------- | ------- | --------------------- | ----------------- | --------------------------------- | ------------------------- | ------- | ----- | ---- | ------------- |
+| pt-BR | en-US, pt-BR           | 43      | 100%                  | 100%              | 0                                 | 90% / 90%                 | –       | –     | –    | 1.4 / 2.4 s ¹ |
+| pt-PT | en-US, pt-PT           | 28      | 100%                  | 100%              | 0                                 | 93% / 93%                 | –       | –     | –    |               |
+| es    | en-US, es              | 40      | 100% ²                | 100% ²            | 0                                 | 70% / 70%                 | –       | –     | –    |               |
+| fr    | en-US, fr              | 39      | 100%                  | 100%              | 0                                 | 100% / 100%               | –       | –     | –    |               |
+| de    | en-US, de              | 40      | 100%                  | 100%              | 0                                 | 95% / 95%                 | –       | –     | –    |               |
+| it    | en-US, it              | 39      | 100%                  | 100%              | 0                                 | 74% / 74%                 | –       | –     | –    |               |
+| en    | en-US, pt-BR           | 205     | 100%                  | 100%              | 0                                 | 98% / 98%                 | 75%     | 69%   | 70%  | 1.3 / 2.2 s   |
+| en    | en-US (v3 text, above) | 205     | 100%                  | 100%              | 0                                 | 98% / 98%                 | 85%     | 88%   | 80%  | 1.1 / 1.8 s   |
+
+¹ For all six sets together (229 samples).
+² After one label fix: "haya nos vemos" → "ahí nos vemos" was scored a wrong fix, but "ahí nos
+vemos" is correct, idiomatic Spanish, so "ahí" was added to the accepted fixes and the run
+re-scored (`--rescore`). As first labeled: 93%.
+
+**Every language meets the precision bar**: 100% correctness precision, the same as English, and
+no false positive on any clean, mixed-language or unselected-language sample (910 words). The
+model never translated, never touched English loanwords or quotes inside a paragraph, and gave
+no suggestions on paragraphs in a language that wasn't selected.
+
+Gaps, not blocking:
+
+- **Spanish and Italian recall is lower** (70%, 74%). Every miss was a silence, never a wrong
+  suggestion, and most were short one-sentence samples: "Hubieron" → "Hubo", "Me se" → "Se me",
+  "Tu tienes" → "Tú tienes", "Dijistes", "Le dije a mis padres"; "sò", "Qual'è", "Un'amico",
+  "Se avrei", "Lui a detto". The "too short to tell which language" rule may be holding the
+  model back on short text; not measured yet.
+- **Adding a second language costs English clarity, style and tone recall** (85/88/80% → 75/69/70%);
+  English correctness is unchanged. Users who select English alone keep the v3 prompt and are not
+  affected.
+- The labels were written by the developer, not by native speakers of every language.
 
 ## Engine fixes found by the evals
 
