@@ -10,6 +10,8 @@ export interface StubServer {
   auth: (string | undefined)[];
   /** The text of each paragraph sent to be checked, in the order the requests arrived. */
   checked: string[];
+  /** The system prompt of each check request, in the order the requests arrived. */
+  prompts: string[];
   close(): Promise<void>;
 }
 
@@ -17,6 +19,7 @@ export async function startStubServer(port: number): Promise<StubServer> {
   const origins: (string | undefined)[] = [];
   const auth: (string | undefined)[] = [];
   const checked: string[] = [];
+  const prompts: string[] = [];
   const server: Server = createServer((req, res) => {
     const origin = req.headers.origin;
     const cors = {
@@ -64,6 +67,7 @@ export async function startStubServer(port: number): Promise<StubServer> {
         messages?: { role: string; content: string }[];
       };
 
+      prompts.push(request.messages?.find((m) => m.role === 'system')?.content ?? '');
       const user = request.messages?.find((m) => m.role === 'user')?.content ?? '{}';
       const { paragraphs = [] } = JSON.parse(user) as {
         paragraphs?: { pid: string; text: string }[];
@@ -110,6 +114,7 @@ export async function startStubServer(port: number): Promise<StubServer> {
     origins,
     auth,
     checked,
+    prompts,
     close: () => new Promise((resolve) => server.close(() => resolve())),
   };
 }
