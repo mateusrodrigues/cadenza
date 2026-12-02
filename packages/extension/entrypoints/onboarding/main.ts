@@ -4,8 +4,10 @@ import {
   type ProviderConfig,
   type ProviderPreset,
 } from '@cadenza/providers';
+import { WRITING_LANGUAGES, type WritingLanguage } from '@cadenza/shared';
 import { browser } from 'wxt/browser';
 import { explainError } from '../../lib/connect';
+import { languagePicker } from '../../lib/language-picker';
 import type {
   ListModelsResponse,
   PageMessage,
@@ -14,10 +16,17 @@ import type {
 } from '../../lib/messages';
 import { showSmallModelWarning } from '../../lib/model-size';
 import { FieldSession } from '../../lib/session';
-import { newProvider, type SavedProvider, updateSettings } from '../../lib/settings';
+import { loadSettings, newProvider, type SavedProvider, updateSettings } from '../../lib/settings';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const steps = ['step-choose', 'step-hosted', 'step-local', 'step-model', 'step-done'] as const;
+const steps = [
+  'step-languages',
+  'step-choose',
+  'step-hosted',
+  'step-local',
+  'step-model',
+  'step-done',
+] as const;
 type Step = (typeof steps)[number];
 
 const HOSTED = PRESETS.filter((p) => !p.local && p.id !== 'custom');
@@ -67,6 +76,41 @@ function showError(error: WorkerError, retry: () => Promise<void>) {
     if (failed) return say(failed, 'error');
     await retry();
   };
+}
+
+// ---- Languages ----------------------------------------------------------------------------
+
+/**
+ * The browser's languages that Cadenza supports, best first: an exact match ("pt-PT"), else the
+ * first variant of the same language ("pt" → the first Portuguese variant). One per language.
+ */
+function browserLanguages(): WritingLanguage[] {
+  const found: WritingLanguage[] = [];
+  for (const tag of navigator.languages) {
+    const base = tag.split('-')[0]?.toLowerCase();
+    if (found.some((id) => WRITING_LANGUAGES.find((l) => l.id === id)?.base === base)) continue;
+    const match =
+      WRITING_LANGUAGES.find((l) => l.id.toLowerCase() === tag.toLowerCase()) ??
+      WRITING_LANGUAGES.find((l) => l.base === base);
+    if (match) found.push(match.id);
+  }
+  return found;
+}
+
+async function setUpLanguages() {
+  const settings = await loadSettings();
+  const guess = browserLanguages();
+  let chosen: WritingLanguage[] = guess.length > 0 ? guess : settings.languages;
+  languagePicker($('language-rows'), chosen, (languages) => {
+    chosen = languages;
+  });
+  $('languages-next').addEventListener('click', async () => {
+    await updateSettings((s) => {
+      s.languages = chosen;
+    });
+    show('step-choose');
+    $('choose-hosted').focus();
+  });
 }
 
 // ---- Hosted --------------------------------------------------------------------------------
@@ -245,6 +289,7 @@ async function finish() {
 // ---- Wiring --------------------------------------------------------------------------------
 
 function init() {
+  void setUpLanguages();
   setUpHosted();
   setUpLocal();
   $('choose-hosted').addEventListener('click', () => {
@@ -258,7 +303,9 @@ function init() {
   for (const b of document.querySelectorAll<HTMLButtonElement>('button.back')) {
     b.addEventListener('click', () => {
       const from = steps.find((s) => !$(s).hidden);
-      show(from === 'step-model' ? back : 'step-choose');
+      show(
+        from === 'step-model' ? back : from === 'step-choose' ? 'step-languages' : 'step-choose',
+      );
     });
   }
   $('model').addEventListener('change', syncModelWarning);

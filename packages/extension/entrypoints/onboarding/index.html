@@ -15,11 +15,21 @@
       </header>
       <div class="welcome"><h1>Welcome to Cadenza</h1></div>
       <p class="lead">
-        Cadenza suggests fixes and improvements while you write in any text field. First, choose
-        where your writing is checked.
+        Cadenza suggests fixes and improvements while you write in any text field.
       </p>
 
-      <section id="step-choose" aria-label="Choose how to check">
+      <section id="step-languages" class="editor" aria-labelledby="languages-heading">
+        <h2 id="languages-heading">Which languages do you write in?</h2>
+        <p id="languages-help" class="muted">Cadenza checks text in any of them. You can change
+          this later in Settings.</p>
+        <div id="language-rows" aria-describedby="languages-help"></div>
+        <div class="actions">
+          <button id="languages-next" type="button" class="primary">Continue</button>
+        </div>
+      </section>
+
+      <section id="step-choose" aria-label="Choose how to check" hidden>
+        <h2 class="step-title">Choose where your writing is checked</h2>
         <div class="choices">
           <button id="choose-hosted" type="button" class="choice">
             <strong>Use an API key</strong>
@@ -35,6 +45,9 @@
               without a fast graphics card.
             </span>
           </button>
+        </div>
+        <div class="actions">
+          <button type="button" class="back">Back</button>
         </div>
       </section>
 

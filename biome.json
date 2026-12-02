@@ -11,7 +11,8 @@
       "!**/playwright-report",
       "!**/.output-e2e",
       "!packages/extension/lib/kit.css",
-      "!packages/extension/public/logo"
+      "!packages/extension/public/logo",
+      "!packages/extension/public/flags"
     ]
   },
   "formatter": {
