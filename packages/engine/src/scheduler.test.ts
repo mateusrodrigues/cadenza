@@ -210,7 +210,7 @@ describe('CheckScheduler with the real pipeline', () => {
           model: 'mock-rules',
           paragraphs,
           settings: {
-            dialect: 'en-US',
+            languages: ['en-US'],
             categories: ['correctness', 'clarity', 'style'],
             explanations: false,
           },

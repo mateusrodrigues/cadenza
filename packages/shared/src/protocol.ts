@@ -8,6 +8,7 @@ export interface Paragraph {
   start: number;
 }
 
+/** An English variant. */
 export type Dialect = 'en-US' | 'en-GB' | 'en-CA' | 'en-AU';
 
 /** A language the writer works in. English and Portuguese come in regional variants. */
@@ -92,7 +93,8 @@ export interface Goals {
 export const DEFAULT_GOALS: Goals = { formality: 'any', audience: 'any' };
 
 export interface CheckSettings {
-  dialect: Dialect;
+  /** Non-empty, at most one variant per base language (see `isValidLanguageSelection`). */
+  languages: WritingLanguage[];
   categories: Category[];
   /** Ask the model for one-sentence explanations. Off for slow local models. */
   explanations: boolean;
@@ -101,7 +103,7 @@ export interface CheckSettings {
 }
 
 export const DEFAULT_CHECK_SETTINGS: CheckSettings = {
-  dialect: 'en-US',
+  languages: ['en-US'],
   categories: ['correctness', 'clarity', 'style', 'tone'],
   explanations: true,
 };

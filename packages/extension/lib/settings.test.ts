@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, MOCK_PROVIDER, migrate, thinkingFor } from './settings';
+import {
+  DEFAULT_SETTINGS,
+  defaultLanguages,
+  MOCK_PROVIDER,
+  migrate,
+  thinkingFor,
+} from './settings';
 
 describe('settings defaults', () => {
   it('starts with no provider outside test builds (onboarding sets one up)', () => {
@@ -54,5 +60,50 @@ describe('thinkingFor', () => {
   it("then follows the user's choice, off by default", () => {
     expect(thinkingFor({ ...p, thinkingModel: 'm' })).toBe('off');
     expect(thinkingFor({ ...p, thinkingModel: 'm', thinking: true })).toBe('on');
+  });
+});
+
+describe('writing languages', () => {
+  it('turns the old English dialect into a one-language selection', () => {
+    const s = migrate({ version: 2, providers: [], activeProviderId: null, dialect: 'en-GB' });
+    expect(s.languages).toEqual(['en-GB']);
+    expect(s).not.toHaveProperty('dialect');
+  });
+
+  it('migrates the dialect of v1 settings too', () => {
+    const s = migrate({ check: { dialect: 'en-AU', categories: ['correctness'] } });
+    expect(s.languages).toEqual(['en-AU']);
+  });
+
+  it('keeps a saved selection, cleaned of unknown ids and a second variant', () => {
+    const s = migrate({
+      version: 2,
+      providers: [],
+      activeProviderId: null,
+      languages: ['pt-PT', 'xx', 'en-GB', 'pt-BR', 'de'],
+    });
+    expect(s.languages).toEqual(['en-GB', 'pt-PT', 'de']);
+  });
+
+  it('falls back to American English when nothing usable is stored', () => {
+    for (const languages of [[], ['xx'], 'en-GB', undefined]) {
+      const s = migrate({ version: 2, providers: [], activeProviderId: null, languages });
+      expect(s.languages).toEqual(['en-US']);
+    }
+  });
+
+  it('starts new installs with the browser languages plus English', () => {
+    expect(migrate(undefined, ['pt-BR', 'pt', 'en']).languages).toEqual(['en-US', 'pt-BR']);
+    expect(migrate(undefined, ['de-DE']).languages).toEqual(['en-US', 'de']);
+  });
+
+  it('matches browser languages to the supported ones', () => {
+    expect(defaultLanguages([])).toEqual(['en-US']);
+    expect(defaultLanguages(['en-GB', 'fr-CA'])).toEqual(['en-GB', 'fr']);
+    expect(defaultLanguages(['es-MX', 'en-NZ'])).toEqual(['en-US', 'es']);
+    expect(defaultLanguages(['pt-AO'])).toEqual(['en-US', 'pt-PT']);
+    expect(defaultLanguages(['pt'])).toEqual(['en-US', 'pt-BR']);
+    expect(defaultLanguages(['pt_PT', 'it-IT', 'ja'])).toEqual(['en-US', 'pt-PT', 'it']);
+    expect(defaultLanguages(['en-CA', 'en-US'])).toEqual(['en-CA']);
   });
 });

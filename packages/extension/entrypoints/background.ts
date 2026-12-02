@@ -302,7 +302,7 @@ async function handleTest(
       model: config.model,
       paragraphs: splitParagraphs(TEST_TEXT),
       settings: {
-        dialect: settings.dialect,
+        languages: settings.languages,
         categories: settings.categories,
         explanations,
         goals: settings.goals,

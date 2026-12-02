@@ -70,7 +70,7 @@ test.describe('spikes', () => {
                 model,
               },
               check: {
-                dialect: 'en-US',
+                languages: ['en-US'],
                 categories: ['correctness', 'clarity', 'style', 'tone'],
                 explanations: false,
               },

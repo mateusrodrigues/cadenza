@@ -63,7 +63,7 @@ async function useSlowStub(worker: Worker, page: Page) {
           },
         ],
         activeProviderId: 'slow',
-        dialect: 'en-US',
+        languages: ['en-US'],
         categories: ['correctness', 'clarity', 'style', 'tone'],
         disabledSites: [],
       },
