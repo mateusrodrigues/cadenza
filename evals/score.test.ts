@@ -1,6 +1,6 @@
 import type { Suggestion } from '@cadenza/shared';
 import { describe, expect, it } from 'vitest';
-import { isClean, loadCorpus, type Sample, spanOf } from './corpus.js';
+import { isClean, loadCorpus, type Sample, sampleLang, spanOf } from './corpus.js';
 import { scoreSample, summarize } from './score.js';
 
 const corpus = loadCorpus();
@@ -25,6 +25,22 @@ describe('corpus', () => {
   it('has at least 150 samples, 40 of them clean, and every label is in its text', () => {
     expect(corpus.length).toBeGreaterThanOrEqual(150);
     expect(corpus.filter(isClean).length).toBeGreaterThanOrEqual(40);
+  });
+
+  it('has errors, clean, mixed and unselected-language samples for every other language', () => {
+    for (const lang of ['pt-BR', 'pt-PT', 'es', 'fr', 'de', 'it']) {
+      const set = corpus.filter((s) => sampleLang(s) === lang);
+      expect(set.length, lang).toBeGreaterThanOrEqual(lang === 'pt-PT' ? 25 : 38);
+      for (const tag of ['error', 'clean', 'mixed', 'unselected']) {
+        expect(
+          set.some((s) => s.tags?.includes(tag)),
+          `${lang} ${tag}`,
+        ).toBe(true);
+      }
+      // Unselected-language samples must stay untouched.
+      for (const s of set.filter((x) => x.tags?.includes('unselected')))
+        expect(isClean(s)).toBe(true);
+    }
   });
 
   it('a model that returns exactly the labeled fixes scores perfectly', () => {

@@ -235,6 +235,47 @@ high (correctness 97%, tone 100%) at 1.1 s p50. **v5 ships.**
 
 Not measured yet: the other goal values (casual, neutral, experts).
 
+## Writing languages (prompt v6)
+
+Users choose the languages they write in; each paragraph is checked in its own language, and a
+paragraph in a language they didn't choose (or too short to tell) gets no suggestions. With a
+single English variant selected and no goals, the v6 system prompt is exactly v3
+(`prompt.test.ts`), so the English results above still hold for English-only users. Any other
+selection adds a "Languages" block (check each paragraph in its own language, never translate,
+leave foreign words, names and quotations alone) and asks for English `subtype` labels and
+explanations in the paragraph's language.
+
+Corpus: `evals/corpus-languages.jsonl`, 229 samples, each checked with English plus the
+language under test selected (for example `en-US,pt-BR`).
+
+| Set   | Samples | Labeled mistakes | Clean | Mixed-language | Other (unselected) language |
+| ----- | ------- | ---------------- | ----- | -------------- | --------------------------- |
+| pt-BR | 43      | 21               | 13    | 7              | 5                           |
+| pt-PT | 28      | 15               | 10    | 3              | 2                           |
+| es    | 40      | 20               | 12    | 5              | 5                           |
+| fr    | 39      | 19               | 12    | 5              | 5                           |
+| de    | 40      | 19               | 12    | 6              | 5                           |
+| it    | 39      | 19               | 12    | 5              | 5                           |
+
+Mixed-language samples include English loanwords inside a paragraph ("feedback", "deadline",
+"meeting"), quoted English, and an English paragraph next to one in the other language; some
+have a mistake in one of the two. Other-language samples are in a language not selected and
+must get no suggestions, even where they contain a mistake for that language.
+
+Bar to ship a language: correctness precision at least as high as English on the same model,
+and no more than 1 false positive per 500 words of clean text. English is also run with two
+languages selected (`--languages en-US,pt-BR`) to check that adding a language costs English
+nothing.
+
+```bash
+CADENZA_EVAL_API_KEY=… npm run eval -- --preset anthropic --model <id> --lang pt-BR,pt-PT,es,fr,de,it --concurrency 4
+CADENZA_EVAL_API_KEY=… npm run eval -- --preset anthropic --model <id> --lang en --languages en-US,pt-BR --concurrency 4
+```
+
+Results: **not run yet.** No provider key or local model server is available where this
+change was written. Until these numbers are recorded here, no language besides English
+should be offered to users.
+
 ## Engine fixes found by the evals
 
 - **Ollama's MLX runner failed every check.** It answers any `response_format` with "501

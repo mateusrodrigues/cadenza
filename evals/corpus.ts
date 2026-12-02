@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Category, Dialect } from '@cadenza/shared';
-import { CATEGORY_IDS } from '@cadenza/shared';
+import type { Category, Dialect, WritingLanguage } from '@cadenza/shared';
+import { CATEGORY_IDS, isValidLanguageSelection, isWritingLanguage } from '@cadenza/shared';
 
 /** A labeled problem in a sample: the exact span, its category and the fixes that count. */
 export interface Issue {
@@ -19,8 +19,18 @@ export interface Sample {
   id: string;
   text: string;
   issues: Issue[];
+  /** English samples: the variant selected (default en-US). */
   dialect?: Dialect;
+  /** The languages selected in settings for this sample; default: just its dialect. */
+  languages?: WritingLanguage[];
+  /** The language set the sample belongs to, for per-language results; default "en". */
+  lang?: WritingLanguage;
   tags?: string[];
+}
+
+/** The language set a sample is reported under: "en" or a WritingLanguage. */
+export function sampleLang(sample: Sample): string {
+  return sample.lang ?? 'en';
 }
 
 export interface Span {
@@ -29,18 +39,22 @@ export interface Span {
 }
 
 export const CORPUS_PATH = join(import.meta.dirname, 'corpus.jsonl');
+/** Samples in the other writing languages (see README). */
+export const LANGUAGES_CORPUS_PATH = join(import.meta.dirname, 'corpus-languages.jsonl');
 
-export function loadCorpus(path = CORPUS_PATH): Sample[] {
-  const lines = readFileSync(path, 'utf8')
-    .split('\n')
-    .filter((l) => l.trim());
-  const samples = lines.map((l, i) => {
-    try {
-      return JSON.parse(l) as Sample;
-    } catch {
-      throw new Error(`corpus line ${i + 1}: invalid JSON`);
-    }
-  });
+export function loadCorpus(paths = [CORPUS_PATH, LANGUAGES_CORPUS_PATH]): Sample[] {
+  const samples = paths.flatMap((path) =>
+    readFileSync(path, 'utf8')
+      .split('\n')
+      .filter((l) => l.trim())
+      .map((l, i) => {
+        try {
+          return JSON.parse(l) as Sample;
+        } catch {
+          throw new Error(`${path} line ${i + 1}: invalid JSON`);
+        }
+      }),
+  );
   validateCorpus(samples);
   return samples;
 }
@@ -50,6 +64,12 @@ export function validateCorpus(samples: Sample[]): void {
   for (const s of samples) {
     if (ids.has(s.id)) throw new Error(`duplicate sample id ${s.id}`);
     ids.add(s.id);
+    if (s.languages && !isValidLanguageSelection(s.languages)) {
+      throw new Error(`${s.id}: invalid languages ${JSON.stringify(s.languages)}`);
+    }
+    if (s.lang !== undefined && !isWritingLanguage(s.lang)) {
+      throw new Error(`${s.id}: unknown lang ${s.lang}`);
+    }
     for (const issue of s.issues) {
       if (!CATEGORY_IDS.includes(issue.category)) {
         throw new Error(`${s.id}: unknown category ${issue.category}`);
