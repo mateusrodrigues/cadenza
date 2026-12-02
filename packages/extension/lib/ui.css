@@ -1312,7 +1312,7 @@ button.choice span {
   cursor: pointer;
 }
 
-.lang-row label:has(input[aria-disabled='true']) {
+.lang-row label:has(input[aria-disabled="true"]) {
   cursor: default;
 }
 
