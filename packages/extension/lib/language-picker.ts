@@ -35,7 +35,7 @@ export function flag(country: string): HTMLImageElement {
 /**
  * "Languages you write in": one row per language with a checkbox, its flag and name, and for
  * languages with variants (English, Portuguese) a variant choice whose flag the row follows.
- * At least one language stays checked: the last one's checkbox is disabled. Changing the
+ * At least one language stays checked: the last one's checkbox refuses to uncheck. Changing the
  * variant of an unchecked language checks it, since that is what picking one means.
  */
 export function languagePicker(
@@ -63,8 +63,12 @@ export function languagePicker(
   const sync = () => {
     for (const [base, box] of boxes) {
       box.checked = checked.has(base);
-      box.disabled = box.checked && checked.size === 1;
-      box.title = box.disabled ? 'Cadenza needs at least one language.' : '';
+      // Not `disabled`: that greys the box out so it reads as unchecked, and drops it from the
+      // tab order. It stays checked and focusable; unchecking it is refused below.
+      const last = box.checked && checked.size === 1;
+      if (last) box.setAttribute('aria-disabled', 'true');
+      else box.removeAttribute('aria-disabled');
+      box.title = last ? 'Cadenza needs at least one language.' : '';
     }
   };
   const commit = () => {
@@ -85,6 +89,7 @@ export function languagePicker(
     box.addEventListener('change', () => {
       if (box.checked) checked.add(base);
       else if (checked.size > 1) checked.delete(base);
+      else return sync(); // the last language: keep it checked
       commit();
     });
     const img = flag(first.flag);
