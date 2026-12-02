@@ -4,7 +4,7 @@ import {
   type ProviderConfig,
   type ProviderPreset,
 } from '@cadenza/providers';
-import { WRITING_LANGUAGES, type WritingLanguage } from '@cadenza/shared';
+import type { WritingLanguage } from '@cadenza/shared';
 import { browser } from 'wxt/browser';
 import { explainError } from '../../lib/connect';
 import { languagePicker } from '../../lib/language-picker';
@@ -80,27 +80,10 @@ function showError(error: WorkerError, retry: () => Promise<void>) {
 
 // ---- Languages ----------------------------------------------------------------------------
 
-/**
- * The browser's languages that Cadenza supports, best first: an exact match ("pt-PT"), else the
- * first variant of the same language ("pt" → the first Portuguese variant). One per language.
- */
-function browserLanguages(): WritingLanguage[] {
-  const found: WritingLanguage[] = [];
-  for (const tag of navigator.languages) {
-    const base = tag.split('-')[0]?.toLowerCase();
-    if (found.some((id) => WRITING_LANGUAGES.find((l) => l.id === id)?.base === base)) continue;
-    const match =
-      WRITING_LANGUAGES.find((l) => l.id.toLowerCase() === tag.toLowerCase()) ??
-      WRITING_LANGUAGES.find((l) => l.base === base);
-    if (match) found.push(match.id);
-  }
-  return found;
-}
-
 async function setUpLanguages() {
-  const settings = await loadSettings();
-  const guess = browserLanguages();
-  let chosen: WritingLanguage[] = guess.length > 0 ? guess : settings.languages;
+  // A new install starts from the shared default (the browser's languages plus English), so this
+  // shows that until the user saves their own choice here or in Settings.
+  let chosen: WritingLanguage[] = (await loadSettings()).languages;
   languagePicker($('language-rows'), chosen, (languages) => {
     chosen = languages;
   });
