@@ -1,6 +1,9 @@
-# Chrome Web Store listing (draft)
+# Chrome Web Store listing
 
-Text for the store's Store listing tab. Images are in this folder and are final.
+Text for the store's Store listing tab. Cadenza is live at
+<https://chromewebstore.google.com/detail/cadenza/becphjljkjdaiplplopdmbibjpilgngn>.
+The listing is edited by hand in the Developer Dashboard, so paste changes to this file there.
+Images are in this folder and are final.
 
 ## Name
 
@@ -75,4 +78,4 @@ English
   visible in the screenshots' provider picker, which is the one place vendor names belong.
 - Keep the description in step with the privacy policy (`store/privacy-policy.md`): both say
   text goes only to the chosen provider, and what is stored.
-- Before submitting, check the features above against the release build.
+- Before submitting a new version, check the features above against the release build.
