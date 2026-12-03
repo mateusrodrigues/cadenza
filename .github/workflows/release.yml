@@ -1,0 +1,244 @@
+# Publishes a vX.Y.Z tag to the Chrome Web Store, after one approval. See docs/releasing.md.
+# Actions are pinned to commits because this workflow can ship code to every user.
+name: Release
+run-name: ${{ inputs.check_only && 'Check store sign-in' || format('Release {0}', github.ref_name) }}
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      replace_pending:
+        description: Replace pending (cancel a version that is in review)
+        type: boolean
+        default: false
+      check_only:
+        description: Check only (sign in and read the store status, change nothing)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: ${{ !inputs.check_only }}
+    runs-on: ubuntu-latest
+    outputs:
+      last: ${{ steps.last.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Find the last release
+        id: last
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release list --exclude-drafts --json tagName,isLatest --jq '.[] | select(.isLatest) | .tagName')
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: The tag is the next version
+        env:
+          LAST: ${{ steps.last.outputs.tag }}
+        run: node scripts/release.ts check-tag "$GITHUB_REF_NAME" "$LAST"
+      - name: The commit is on main
+        run: |
+          git merge-base --is-ancestor HEAD origin/main || {
+            echo "::error::$GITHUB_REF_NAME is not on main. Merge it first, then tag the merged commit."
+            exit 1
+          }
+
+  test:
+    needs: verify
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: verify
+    runs-on: ubuntu-latest
+    outputs:
+      zip: ${{ steps.zip.outputs.name }}
+      sha256: ${{ steps.zip.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # No npm cache here, so nothing another run stored can end up in the zip.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run zip -w @cadenza/extension
+      - run: npm run check:size
+      - name: Check the zip
+        id: zip
+        working-directory: packages/extension/.output
+        run: |
+          name="cadenza-${GITHUB_REF_NAME#v}-chrome.zip"
+          unzip -p "$name" manifest.json > "$RUNNER_TEMP/manifest.json"
+          node "$GITHUB_WORKSPACE/scripts/release.ts" check-manifest "$RUNNER_TEMP/manifest.json" "$GITHUB_REF_NAME"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$name" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zip
+          path: packages/extension/.output/${{ steps.zip.outputs.name }}
+          if-no-files-found: error
+          overwrite: true
+          # Longer than the 30 days an approval can wait.
+          retention-days: 45
+      - name: Write the approval summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAST: ${{ needs.verify.outputs.last }}
+          SHA256: ${{ steps.zip.outputs.sha256 }}
+        run: |
+          cd "$RUNNER_TEMP"
+          if [ -n "$LAST" ]; then
+            gh release download "$LAST" --repo "$GITHUB_REPOSITORY" --pattern '*-chrome.zip' --output last.zip
+            unzip -p last.zip manifest.json > last-manifest.json
+            git -C "$GITHUB_WORKSPACE" diff --name-only "$LAST" HEAD -- store > changed.txt
+          fi
+          node "$GITHUB_WORKSPACE/scripts/release.ts" summary "$GITHUB_REF_NAME" "$SHA256" manifest.json \
+            "$LAST" last-manifest.json changed.txt >> "$GITHUB_STEP_SUMMARY"
+
+  draft:
+    needs: [verify, test, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+      LAST: ${{ needs.verify.outputs.last }}
+      ZIP: ${{ needs.build.outputs.zip }}
+      SHA256: ${{ needs.build.outputs.sha256 }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: zip
+      - name: Create or update the draft release
+        run: |
+          line="SHA-256 of \`$ZIP\`: \`$SHA256\`"
+          is_draft=$(gh release list --limit 100 --json tagName,isDraft --jq '.[] | select(.tagName == env.TAG) | .isDraft')
+          case "$is_draft" in
+            '')
+              gh release create "$TAG" "$ZIP" --draft --verify-tag --title "Cadenza ${TAG#v}" \
+                --notes "$line" --generate-notes ${LAST:+--notes-start-tag "$LAST"}
+              ;;
+            true)
+              # A re-run: replace the zip and its hash, and keep any edits to the notes.
+              gh release upload "$TAG" "$ZIP" --clobber
+              gh release view "$TAG" --json body --jq .body | grep -v '^SHA-256 of ' > notes.md || true
+              printf '\n%s\n' "$line" >> notes.md
+              gh release edit "$TAG" --notes-file notes.md
+              ;;
+            *)
+              echo "::error::The release for $TAG is already published."
+              exit 1
+              ;;
+          esac
+
+  store:
+    needs: [build, draft]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Waits here for the maintainer's approval.
+    environment: chrome-web-store
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: zip
+          path: ${{ runner.temp }}/zip
+      - name: The zip is the one that was built
+        env:
+          ZIP: ${{ needs.build.outputs.zip }}
+          SHA256: ${{ needs.build.outputs.sha256 }}
+        run: echo "$SHA256  $RUNNER_TEMP/zip/$ZIP" | sha256sum --check --strict
+      - name: Sign in
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          access_token_lifetime: 1200s
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Submit to the store
+        env:
+          STORE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          STORE_PUBLISHER_ID: ${{ vars.STORE_PUBLISHER_ID }}
+          STORE_ITEM_ID: ${{ vars.STORE_ITEM_ID }}
+          ZIP: ${{ needs.build.outputs.zip }}
+          REPLACE: ${{ inputs.replace_pending && '--replace-pending' || '' }}
+        run: node scripts/store.ts submit "$RUNNER_TEMP/zip/$ZIP" $REPLACE
+
+  announce:
+    needs: store
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+
+  # Proves the sign-in works without submitting anything, with a token that can only read.
+  check-sign-in:
+    if: ${{ inputs.check_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: chrome-web-store
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Sign in
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore.readonly
+          access_token_lifetime: 600s
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Read the store status
+        env:
+          STORE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          STORE_PUBLISHER_ID: ${{ vars.STORE_PUBLISHER_ID }}
+          STORE_ITEM_ID: ${{ vars.STORE_ITEM_ID }}
+        run: node scripts/store.ts check
