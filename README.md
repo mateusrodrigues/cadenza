@@ -7,7 +7,8 @@
 
 Writing suggestions in any text field on the web. Cadenza underlines what it would change,
 color-coded by kind (correctness, clarity, style, tone), using the AI provider you choose with
-your own API key, or a model running on your own computer.
+your own API key, or a model running on your own computer. It checks English, Portuguese,
+Spanish, French, German and Italian.
 
 ## Install
 
@@ -32,8 +33,9 @@ that aren't in the store yet. You need [Git](https://git-scm.com/) and
 
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Choose **Load unpacked** and select the `packages/extension/.output/chrome-mv3` folder.
-4. A setup page opens. Pick an AI provider and paste your API key, or connect a model running
-   on this computer. Then type in any text field and Cadenza underlines what it would change.
+4. A setup page opens. Choose the languages you write in, then pick an AI provider and paste
+   your API key, or connect a model running on this computer. Then type in any text field and
+   Cadenza underlines what it would change.
 
 To update, pull the latest code and build again, then select the reload button on
 Cadenza's card in `chrome://extensions`. Your settings, keys and dictionary are kept. Removing
