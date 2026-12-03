@@ -36,8 +36,11 @@ Then open <http://localhost:8000>.
    **Settings → Pages** (no `CNAME` file needed when publishing with Actions). For another
    address, change it there and replace it in `index.html` (canonical and `og:` tags) and
    `build-privacy.mjs`.
-3. When the extension is in the Chrome Web Store, put its address in `data-store-url` at the
-   top of `index.html`. The install buttons and steps switch over.
+3. The install buttons go to the Chrome Web Store address in `data-store-url` at the top of
+   `index.html`. If the address changes, change it there, in the install section of the same
+   page (shown when scripts are off) and in the main `README.md`.
+4. The site publishes as soon as a change reaches `main`, which can be before the store has the
+   matching version. Merge text about a new feature when the release that has it is live.
 
 ## Publish with GitHub Pages
 

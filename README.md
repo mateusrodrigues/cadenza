@@ -9,10 +9,16 @@ Writing suggestions in any text field on the web. Cadenza underlines what it wou
 color-coded by kind (correctness, clarity, style, tone), using the AI provider you choose with
 your own API key, or a model running on your own computer.
 
+## Install
+
+Add Cadenza from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/cadenza/becphjljkjdaiplplopdmbibjpilgngn).
+It works in Chrome and other Chromium browsers, such as Edge and Brave.
+
 ## Install from source
 
-Until Cadenza is in the Chrome Web Store, you can build it yourself and load it into Chrome
-(or another Chromium browser, such as Edge or Brave). You need [Git](https://git-scm.com/) and
+You can also build Cadenza yourself and load it into your browser, for example to try changes
+that aren't in the store yet. You need [Git](https://git-scm.com/) and
 [Node.js](https://nodejs.org/) 22.12 or later.
 
 1. Get the code and build the extension:
