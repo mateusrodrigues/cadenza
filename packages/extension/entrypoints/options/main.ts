@@ -6,10 +6,11 @@ import {
   type ProviderConfig,
   type ProviderPreset,
 } from '@cadenza/providers';
-import { CATEGORIES, CATEGORY_IDS, type Category, type Dialect, type Goals } from '@cadenza/shared';
+import { CATEGORIES, CATEGORY_IDS, type Category, type Goals } from '@cadenza/shared';
 import { browser } from 'wxt/browser';
 import { explainError } from '../../lib/connect';
 import { icon, lineSample } from '../../lib/icons';
+import { languagePicker } from '../../lib/language-picker';
 import type {
   ListModelsResponse,
   PageMessage,
@@ -59,7 +60,7 @@ const el = {
   remove: $<HTMLButtonElement>('delete'),
   message: $<HTMLParagraphElement>('message'),
   fix: $<HTMLButtonElement>('fix'),
-  dialect: $<HTMLFieldSetElement>('dialect'),
+  languages: $<HTMLDivElement>('language-rows'),
   categories: $<HTMLDivElement>('category-rows'),
   formality: $<HTMLFieldSetElement>('formality'),
   audience: $<HTMLSelectElement>('audience'),
@@ -89,13 +90,6 @@ function showTab(name: string, focus: boolean) {
 }
 
 // ---- Settings ----------------------------------------------------------------------------
-
-const DIALECTS: [Dialect, string][] = [
-  ['en-US', 'American'],
-  ['en-GB', 'British'],
-  ['en-CA', 'Canadian'],
-  ['en-AU', 'Australian'],
-];
 
 const FORMALITY: [Goals['formality'], string][] = [
   ['any', 'No preference'],
@@ -482,9 +476,9 @@ function pills<T extends string>(
 }
 
 function renderWriting() {
-  pills(el.dialect, 'dialect', DIALECTS, settings.dialect, (dialect) => {
+  languagePicker(el.languages, settings.languages, (languages) => {
     void update((s) => {
-      s.dialect = dialect;
+      s.languages = languages;
     });
   });
   pills(el.formality, 'formality', FORMALITY, settings.goals.formality, (formality) => {

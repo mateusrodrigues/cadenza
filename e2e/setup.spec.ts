@@ -22,6 +22,7 @@ test('onboarding: connect a model server on this computer and try it', async ({
 }) => {
   const page = await context.newPage();
   await page.goto(`chrome-extension://${extensionId}/onboarding.html`);
+  await page.getByRole('button', { name: 'Continue' }).click(); // the languages step
   await page.getByRole('button', { name: /Use a model on this computer/ }).click();
   await expect(page.locator('#rescan')).toBeVisible();
   await page.getByLabel('Server address').fill(`${STUB}/v1`);
@@ -62,6 +63,7 @@ test('onboarding: clicking "Test and finish" twice saves the provider once', asy
     (origin) => chrome.runtime.sendMessage({ type: 'cadenza/allow-origin', origin }),
     STUB,
   );
+  await page.getByRole('button', { name: 'Continue' }).click(); // the languages step
   await page.getByRole('button', { name: /Use a model on this computer/ }).click();
   await page.getByLabel('Server address').fill(`${STUB}/v1`);
   await page.locator('#custom-form').getByRole('button', { name: 'Connect' }).click();

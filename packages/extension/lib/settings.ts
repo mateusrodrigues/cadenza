@@ -10,8 +10,11 @@ import {
   type Category,
   type CheckSettings,
   DEFAULT_GOALS,
-  type Dialect,
   type Goals,
+  isWritingLanguage,
+  normalizeLanguages,
+  WRITING_LANGUAGES,
+  type WritingLanguage,
 } from '@cadenza/shared';
 import { browser } from 'wxt/browser';
 import { LockedError, readApiKeys, writeApiKeys } from './secrets';
@@ -43,7 +46,11 @@ export interface Settings {
   enabled: boolean;
   providers: SavedProvider[];
   activeProviderId: string | null;
-  dialect: Dialect;
+  /**
+   * Languages the user writes in: non-empty, at most one variant per base language, in
+   * `WRITING_LANGUAGES` order (see `normalizeLanguages`).
+   */
+  languages: WritingLanguage[];
   categories: Category[];
   goals: Goals;
   /** Hostnames where Cadenza stays off (subdomains included, see sites.ts). */
@@ -81,7 +88,8 @@ export const DEFAULT_SETTINGS: Settings = {
   // New installs set up a provider in onboarding; test builds start on the built-in rules.
   providers: isTestBuild() ? [MOCK_PROVIDER] : [],
   activeProviderId: isTestBuild() ? MOCK_PROVIDER.id : null,
-  dialect: 'en-US',
+  // New installs replace this with `defaultLanguages(navigator.languages)` in `migrate`.
+  languages: ['en-US'],
   categories: [...CATEGORY_IDS],
   goals: { ...DEFAULT_GOALS },
   disabledSites: [],
@@ -128,7 +136,7 @@ export function thinkingFor(p: SavedProvider): ThinkingMode | undefined {
 
 export function checkSettingsFor(settings: Settings, provider: SavedProvider): CheckSettings {
   return {
-    dialect: settings.dialect,
+    languages: settings.languages,
     categories: settings.categories,
     explanations: provider.explanations,
     goals: settings.goals,
@@ -209,14 +217,24 @@ export function updateSettings(change: (s: Settings) => Settings | void): Promis
 }
 
 /** Bring stored settings of any earlier shape up to the current version. */
-export function migrate(stored: Record<string, unknown> | undefined): Settings {
-  if (!stored) return structuredClone(DEFAULT_SETTINGS);
+export function migrate(
+  stored: Record<string, unknown> | undefined,
+  browserLanguages: readonly string[] = globalThis.navigator?.languages ?? [],
+): Settings {
+  if (!stored) {
+    const settings = structuredClone(DEFAULT_SETTINGS);
+    settings.languages = defaultLanguages(browserLanguages);
+    return settings;
+  }
   if (stored.version === 2) {
+    const { dialect, ...rest } = stored as Partial<Settings> & { dialect?: unknown };
     const settings: Settings = {
       ...structuredClone(DEFAULT_SETTINGS),
-      ...(stored as Partial<Settings>),
+      ...rest,
       version: 2,
     };
+    // Before languages, settings held one English `dialect`; keep checking in it.
+    settings.languages = migrateLanguages(rest.languages, dialect);
     // Onboarding could save the same provider twice; keep the first entry for each id.
     const seen = new Set<string>();
     settings.providers = settings.providers.filter((p) => {
@@ -230,13 +248,13 @@ export function migrate(stored: Record<string, unknown> | undefined): Settings {
   const v1 = stored as {
     enabled?: boolean;
     provider?: ProviderConfig;
-    check?: Partial<CheckSettings>;
+    check?: Partial<Omit<CheckSettings, 'languages'>>;
     disabledSites?: string[];
   };
   const settings = structuredClone(DEFAULT_SETTINGS);
   settings.enabled = v1.enabled ?? true;
   settings.disabledSites = v1.disabledSites ?? [];
-  if (v1.check?.dialect) settings.dialect = v1.check.dialect;
+  settings.languages = migrateLanguages(undefined, (v1.check as { dialect?: unknown })?.dialect);
   if (v1.check?.categories) settings.categories = v1.check.categories;
   if (v1.provider && v1.provider.kind !== 'mock') {
     const preset = getPreset(v1.provider.presetId);
@@ -257,4 +275,39 @@ export function migrate(stored: Record<string, unknown> | undefined): Settings {
 /** Providers that bill per use (not local models or the test rules); the daily limit counts these. */
 export function isHosted(p: SavedProvider): boolean {
   return p.kind !== 'mock' && !getPreset(p.presetId)?.local && !isLocalURL(p.baseURL);
+}
+
+/** Stored languages if they are usable, else the old single dialect, else American English. */
+function migrateLanguages(languages: unknown, dialect: unknown): WritingLanguage[] {
+  if (Array.isArray(languages)) {
+    const clean = normalizeLanguages(languages);
+    if (clean.length > 0) return clean;
+  }
+  if (isWritingLanguage(dialect) && dialect.startsWith('en-')) return [dialect];
+  return ['en-US'];
+}
+
+/**
+ * Languages for a new install: the supported ones among the browser's languages, plus English
+ * (the browser's English variant if it names one we support, else American). A region we don't
+ * offer falls back to the base language (es-MX → es; pt-AO → pt-PT, Brazil being the only
+ * other Portuguese variant).
+ */
+export function defaultLanguages(browserLanguages: readonly string[]): WritingLanguage[] {
+  const picked: WritingLanguage[] = [];
+  for (const tag of browserLanguages) {
+    const lang = matchLanguage(tag);
+    if (lang) picked.push(lang);
+  }
+  picked.push('en-US'); // normalizeLanguages keeps an English variant picked earlier instead.
+  return normalizeLanguages(picked);
+}
+
+function matchLanguage(tag: string): WritingLanguage | null {
+  const [base = '', region = ''] = tag.toLowerCase().split(/[-_]/);
+  const exact = WRITING_LANGUAGES.find((l) => l.id.toLowerCase() === `${base}-${region}`);
+  if (exact) return exact.id;
+  if (base === 'en') return region ? null : 'en-US';
+  if (base === 'pt') return region === '' || region === 'br' ? 'pt-BR' : 'pt-PT';
+  return WRITING_LANGUAGES.find((l) => l.id === base)?.id ?? null;
 }

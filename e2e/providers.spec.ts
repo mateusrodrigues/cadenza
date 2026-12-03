@@ -114,7 +114,7 @@ test('settings: switching the active provider and removing one', async ({
           },
         ],
         activeProviderId: 'a',
-        dialect: 'en-US',
+        languages: ['en-US'],
         categories: ['correctness', 'clarity', 'style', 'tone'],
         disabledSites: [],
       },
@@ -162,7 +162,8 @@ test('settings from an earlier version are migrated', async ({ context, extensio
   await expect(popup.locator('#model')).toHaveText('old-model');
   const options = await context.newPage();
   await options.goto(`chrome-extension://${extensionId}/options.html#writing`);
-  await expect(options.getByRole('radio', { name: 'British' })).toBeChecked();
+  await expect(options.getByRole('checkbox', { name: 'English', exact: true })).toBeChecked();
+  await expect(options.getByLabel('English variant')).toHaveValue('en-GB');
   await expect(options.getByLabel('Correctness')).toBeChecked();
   await expect(options.getByLabel('Clarity')).not.toBeChecked();
 });
@@ -289,7 +290,7 @@ test('check results survive the service worker being stopped', async ({ context,
           },
         ],
         activeProviderId: 'stub',
-        dialect: 'en-US',
+        languages: ['en-US'],
         categories: ['correctness', 'clarity', 'style', 'tone'],
         disabledSites: [],
       },

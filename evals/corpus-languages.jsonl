@@ -1,0 +1,229 @@
+{"id": "ptbr-error-01", "text": "Precisamos resolver esse pobrema antes da entrega.", "issues": [{"original": "pobrema", "category": "correctness", "fix": ["problema"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-02", "text": "Ela chegou atrazada na reunião de ontem.", "issues": [{"original": "atrazada", "category": "correctness", "fix": ["atrasada"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-03", "text": "Eu nunca entendi a excessão a essa regra.", "issues": [{"original": "excessão", "category": "correctness", "fix": ["exceção"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-04", "text": "Os alunos fizeram uma pesquiza sobre o clima.", "issues": [{"original": "pesquiza", "category": "correctness", "fix": ["pesquisa"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-05", "text": "Fazem dois anos que moro em Curitiba.", "issues": [{"original": "Fazem", "category": "correctness", "fix": ["Faz"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-06", "text": "Houveram muitas reclamações sobre o atendimento.", "issues": [{"original": "Houveram", "category": "correctness", "fix": ["Houve"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-07", "text": "Nós vai viajar para o litoral no feriado.", "issues": [{"original": "vai", "category": "correctness", "fix": ["vamos"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-08", "text": "As meninas estavam muito cansado depois da corrida.", "issues": [{"original": "cansado", "category": "correctness", "fix": ["cansadas"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-09", "text": "Ele não veio a aula porque estava doente.", "issues": [{"original": "a aula", "category": "correctness", "fix": ["à aula"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-10", "text": "Vou te ligar mais tarde, mais agora estou ocupado.", "issues": [{"original": "mais", "category": "correctness", "fix": ["mas"], "occurrence": 2}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-11", "text": "Concerteza vamos participar do evento.", "issues": [{"original": "Concerteza", "category": "correctness", "fix": ["Com certeza"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-12", "text": "A gente vamos sair cedo amanhã.", "issues": [{"original": "vamos", "category": "correctness", "fix": ["vai"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-13", "text": "Eu me formei em engenharia a dez anos.", "issues": [{"original": "a dez anos", "category": "correctness", "fix": ["há dez anos"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-14", "text": "Seje bem-vindo à nossa equipe.", "issues": [{"original": "Seje", "category": "correctness", "fix": ["Seja"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-15", "text": "O preço dos alimentos aumentaram muito este ano.", "issues": [{"original": "aumentaram", "category": "correctness", "fix": ["aumentou"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-16", "text": "Obrigado pela atenção, aguardo seu retôrno.", "issues": [{"original": "retôrno", "category": "correctness", "fix": ["retorno"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-17", "text": "Encontramos um erro no cálculo dos imposto.", "issues": [{"original": "imposto", "category": "correctness", "fix": ["impostos"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-error-18", "text": "Ontem eu fiz uma ótima viajem com minha família.", "issues": [{"original": "viajem", "category": "correctness", "fix": ["viagem"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["error"]}
+{"id": "ptbr-clean-01", "text": "A gente se vê amanhã no escritório.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-02", "text": "Vou te mandar o arquivo assim que terminar.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-03", "text": "Ela pediu para eu revisar o texto antes da publicação.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-04", "text": "O ônibus atrasou de novo, então cheguei às nove.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-05", "text": "O time ganhou o campeonato depois de dez anos.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-06", "text": "De fato, o resultado foi melhor do que esperávamos.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-07", "text": "Me liga quando chegar em casa.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-08", "text": "Os dados mostram que as vendas cresceram no segundo trimestre.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-09", "text": "Seu pedido foi enviado e deve chegar em até cinco dias úteis.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-10", "text": "Por que você não vem com a gente? Eu não sei o porquê da demora.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-11", "text": "Há muitas pessoas esperando na fila desde cedo.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-12", "text": "Ela mora a duas quadras da praça.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-clean-13", "text": "Fiquei feliz em saber que você foi aprovado no concurso.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["clean"]}
+{"id": "ptbr-mixed-01", "text": "Vou mandar o feedback do projeto até o fim do dia.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["mixed"]}
+{"id": "ptbr-mixed-02", "text": "A deadline do sprint foi movida para quinta.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["mixed"]}
+{"id": "ptbr-mixed-03", "text": "Ele disse: \"I'll be there at five\", mas chegou às sete.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["mixed"]}
+{"id": "ptbr-mixed-04", "text": "Preciso que você revise o relatório e mande um email pro cliente.\n\nAlso, please remember to send the invoice by Friday.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["mixed"]}
+{"id": "ptbr-mixed-05", "text": "Recebi o feedback, mais ainda não tive tempo de ler.", "issues": [{"original": "mais", "category": "correctness", "fix": ["mas"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["mixed"]}
+{"id": "ptbr-mixed-06", "text": "Meeting moved to Thursday.\n\nA reunião foi remarcada pra quinta, nao esqueça.", "issues": [{"original": "nao", "category": "correctness", "fix": ["não"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["mixed"]}
+{"id": "ptbr-mixed-07", "text": "I will recieve the package tomorrow.\n\nObrigado pela ajuda!", "issues": [{"original": "recieve", "category": "correctness", "fix": ["receive"]}], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["mixed"]}
+{"id": "ptbr-unselected-01", "text": "Mañana tenemos una reunion con el cliente a las diez.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["unselected"]}
+{"id": "ptbr-unselected-02", "text": "Ci vediamo domani in ufficio, perche abbiamo molto da fare.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["unselected"]}
+{"id": "ptbr-unselected-03", "text": "Je vous envoie le document demain matin.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["unselected"]}
+{"id": "ptbr-unselected-04", "text": "Wir treffen uns morgen um zehn uhr im Büro.", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["unselected"]}
+{"id": "ptbr-unselected-05", "text": "Ok!", "issues": [], "languages": ["en-US", "pt-BR"], "lang": "pt-BR", "tags": ["unselected"]}
+{"id": "ptpt-error-01", "text": "Não percebi a pergunta, podes repetir-la?", "issues": [{"original": "repetir-la", "category": "correctness", "fix": ["repeti-la"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-02", "text": "Ontem fizemos uma reuniao muito produtiva.", "issues": [{"original": "reuniao", "category": "correctness", "fix": ["reunião"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-03", "text": "Houveram vários problemas com a entrega.", "issues": [{"original": "Houveram", "category": "correctness", "fix": ["Houve"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-04", "text": "A equipa trabalhou muito para acabar a tempo, mais o cliente não ficou satisfeito.", "issues": [{"original": "mais", "category": "correctness", "fix": ["mas"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-05", "text": "O autocarro chegou atrazado outra vez.", "issues": [{"original": "atrazado", "category": "correctness", "fix": ["atrasado"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-06", "text": "Disse-lhe que não podia ir, mas ele insestiu.", "issues": [{"original": "insestiu", "category": "correctness", "fix": ["insistiu"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-07", "text": "As crianças estavam muito contente com a visita.", "issues": [{"original": "contente", "category": "correctness", "fix": ["contentes"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-08", "text": "Fazem três meses que não o vejo.", "issues": [{"original": "Fazem", "category": "correctness", "fix": ["Faz"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-09", "text": "Encontrei-me com ela à dois dias.", "issues": [{"original": "à dois dias", "category": "correctness", "fix": ["há dois dias"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-10", "text": "A professora deu-nos uma excessão ao prazo.", "issues": [{"original": "excessão", "category": "correctness", "fix": ["exceção", "excepção"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-11", "text": "O Pedro e a Ana chegou tarde ao jantar.", "issues": [{"original": "chegou", "category": "correctness", "fix": ["chegaram"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-12", "text": "Obrigado pela tua ajuda, foi muito util.", "issues": [{"original": "util", "category": "correctness", "fix": ["útil"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-error-13", "text": "Tu fizestes os trabalhos de casa?", "issues": [{"original": "fizestes", "category": "correctness", "fix": ["fizeste"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["error"]}
+{"id": "ptpt-clean-01", "text": "Eles não sabiam o que fazer, por isso ligaram-me a pedir ajuda.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-clean-02", "text": "Vou-te enviar o ficheiro logo que puder.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-clean-03", "text": "Se eu tivesse tempo, ia contigo ao cinema.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-clean-04", "text": "Espero que estejas bem e que tenhas tido umas boas férias.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-clean-05", "text": "Precisamos de tomar uma decisão até amanhã.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-clean-06", "text": "De facto, a equipa jogou muito bem no último jogo.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-clean-07", "text": "O autocarro para o aeroporto sai de dez em dez minutos.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-clean-08", "text": "Estou a trabalhar num projeto novo com a minha equipa.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-clean-09", "text": "Deixei o telemóvel em casa e só reparei quando cheguei ao comboio.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-clean-10", "text": "Podes passar cá amanhã de manhã para tomarmos o pequeno-almoço?", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["clean"]}
+{"id": "ptpt-mixed-01", "text": "Envio-te o feedback sobre o paper até sexta-feira.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["mixed"]}
+{"id": "ptpt-mixed-02", "text": "O meeting de hoje foi cancelado, mais vamos remarcar.", "issues": [{"original": "mais", "category": "correctness", "fix": ["mas"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["mixed"]}
+{"id": "ptpt-mixed-03", "text": "Obrigado pela ajuda!\n\nI'll send you the slides tommorow.", "issues": [{"original": "tommorow", "category": "correctness", "fix": ["tomorrow"]}], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["mixed"]}
+{"id": "ptpt-unselected-01", "text": "Gracias por tu ayuda, nos vemos el lunes.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["unselected"]}
+{"id": "ptpt-unselected-02", "text": "Je suis très contant de vous voir.", "issues": [], "languages": ["en-US", "pt-PT"], "lang": "pt-PT", "tags": ["unselected"]}
+{"id": "es-error-01", "text": "Mañana tenemos una reunion con el cliente.", "issues": [{"original": "reunion", "category": "correctness", "fix": ["reunión"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-02", "text": "Haber si nos vemos el fin de semana.", "issues": [{"original": "Haber", "category": "correctness", "fix": ["A ver"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-03", "text": "Ayer fuímos al cine con mis primos.", "issues": [{"original": "fuímos", "category": "correctness", "fix": ["fuimos"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-04", "text": "Hubieron muchos problemas con el envío.", "issues": [{"original": "Hubieron", "category": "correctness", "fix": ["Hubo"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-05", "text": "Le dije a mis padres que llegaría tarde.", "issues": [{"original": "Le", "category": "correctness", "fix": ["Les"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-06", "text": "Me se olvidó llamarte ayer.", "issues": [{"original": "Me se", "category": "correctness", "fix": ["Se me"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-07", "text": "Si tendría más tiempo, viajaría por todo el mundo.", "issues": [{"original": "tendría", "category": "correctness", "fix": ["tuviera", "tuviese"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-08", "text": "La reunión es a las diez, pero yo no se si podré ir.", "issues": [{"original": "se", "category": "correctness", "fix": ["sé"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-09", "text": "El problema es que no tenemos suficiente dinero, osea, necesitamos ayuda.", "issues": [{"original": "osea", "category": "correctness", "fix": ["o sea"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-10", "text": "Estoy muy cansado porque trabaje todo el día.", "issues": [{"original": "trabaje", "category": "correctness", "fix": ["trabajé"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-11", "text": "Los niños estaban muy contento con los regalos.", "issues": [{"original": "contento", "category": "correctness", "fix": ["contentos"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-12", "text": "Vamos a ir a la playa, haya nos vemos.", "issues": [{"original": "haya", "category": "correctness", "fix": ["allá", "allí", "ahí"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-13", "text": "Tienes que hechar más sal a la sopa.", "issues": [{"original": "hechar", "category": "correctness", "fix": ["echar"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-14", "text": "Envíame el informe ántes del viernes.", "issues": [{"original": "ántes", "category": "correctness", "fix": ["antes"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-15", "text": "Tu tienes razón, no debí decir eso.", "issues": [{"original": "Tu", "category": "correctness", "fix": ["Tú"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-16", "text": "La gente están muy enojada con la decisión.", "issues": [{"original": "están", "category": "correctness", "fix": ["está"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-17", "text": "Espero que te vaya bien en el exámen.", "issues": [{"original": "exámen", "category": "correctness", "fix": ["examen"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-error-18", "text": "Dijistes que vendrías temprano.", "issues": [{"original": "Dijistes", "category": "correctness", "fix": ["Dijiste"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["error"]}
+{"id": "es-clean-01", "text": "¿Cuándo vas a venir a visitarnos?", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-02", "text": "No sé por qué no me contestó; quizás estaba ocupado.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-03", "text": "El ordenador nuevo funciona mucho mejor que el anterior.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-04", "text": "La computadora de la oficina ya no prende.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-05", "text": "Te mando el archivo en cuanto lo termine.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-06", "text": "Vosotros podéis empezar sin mí.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-07", "text": "Ustedes pueden empezar sin mí.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-08", "text": "Me encantó la película, aunque el final fue un poco triste.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-09", "text": "Hay que entregar el proyecto antes del viernes.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-10", "text": "Ahí está el libro que buscabas.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-11", "text": "Si tuviera tiempo, aprendería a tocar la guitarra.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-clean-12", "text": "Le escribí a María para confirmar la cita.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["clean"]}
+{"id": "es-mixed-01", "text": "Te mando el feedback del cliente después del meeting.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["mixed"]}
+{"id": "es-mixed-02", "text": "Mi jefe dijo: \"Let's circle back on this\", pero nunca lo hicimos.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["mixed"]}
+{"id": "es-mixed-03", "text": "Ayer fuímos al evento de networking.", "issues": [{"original": "fuímos", "category": "correctness", "fix": ["fuimos"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["mixed"]}
+{"id": "es-mixed-04", "text": "Thanks for the update.\n\nTe aviso cuando tenga noticias.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["mixed"]}
+{"id": "es-mixed-05", "text": "Please let me know if their available.\n\nGracias.", "issues": [{"original": "their", "category": "correctness", "fix": ["they're", "they are"]}], "languages": ["en-US", "es"], "lang": "es", "tags": ["mixed"]}
+{"id": "es-unselected-01", "text": "Obrigado pela ajuda, até amanhã!", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["unselected"]}
+{"id": "es-unselected-02", "text": "Il progetto è quasi finito, ma manca ancora la documentazione.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["unselected"]}
+{"id": "es-unselected-03", "text": "Wir sehen uns morgen.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["unselected"]}
+{"id": "es-unselected-04", "text": "Je ne sais pas si je peux venir ce soir.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["unselected"]}
+{"id": "es-unselected-05", "text": "Ok, ok.", "issues": [], "languages": ["en-US", "es"], "lang": "es", "tags": ["unselected"]}
+{"id": "fr-error-01", "text": "Je suis aller au marché ce matin.", "issues": [{"original": "aller", "category": "correctness", "fix": ["allé"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-02", "text": "Elle c'est trompée de route.", "issues": [{"original": "c'est", "category": "correctness", "fix": ["s'est"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-03", "text": "Les enfants sont partis a l'école.", "issues": [{"original": "a l'école", "category": "correctness", "fix": ["à l'école"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-04", "text": "Nous avons manger au restaurant hier soir.", "issues": [{"original": "manger", "category": "correctness", "fix": ["mangé"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-05", "text": "Il faut que tu viens demain.", "issues": [{"original": "viens", "category": "correctness", "fix": ["viennes"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-06", "text": "Ces une bonne idée.", "issues": [{"original": "Ces", "category": "correctness", "fix": ["C'est"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-07", "text": "Je me suis rendu compte que j'avais oublier mes clés.", "issues": [{"original": "oublier", "category": "correctness", "fix": ["oublié"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-08", "text": "Les fleurs que j'ai acheté sont très belles.", "issues": [{"original": "acheté", "category": "correctness", "fix": ["achetées"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-09", "text": "Si j'aurais su, je serais venu.", "issues": [{"original": "j'aurais", "category": "correctness", "fix": ["j'avais"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-10", "text": "Il y a beaucoup de monde qui attendent.", "issues": [{"original": "attendent", "category": "correctness", "fix": ["attend"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-11", "text": "Nous nous sommes rencontrer l'année dernière.", "issues": [{"original": "rencontrer", "category": "correctness", "fix": ["rencontrés"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-12", "text": "La réunion est prévu pour jeudi.", "issues": [{"original": "prévu", "category": "correctness", "fix": ["prévue"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-13", "text": "J'ai trouver une solution au problème.", "issues": [{"original": "trouver", "category": "correctness", "fix": ["trouvé"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-14", "text": "Elle est plus grande que moi, mais moins agée.", "issues": [{"original": "agée", "category": "correctness", "fix": ["âgée"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-15", "text": "Leurs parents sont arrivé hier.", "issues": [{"original": "arrivé", "category": "correctness", "fix": ["arrivés"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-16", "text": "Je pense que sa va marcher.", "issues": [{"original": "sa", "category": "correctness", "fix": ["ça"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-error-17", "text": "Nous avons beaucoup de travaille cette semaine.", "issues": [{"original": "travaille", "category": "correctness", "fix": ["travail"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["error"]}
+{"id": "fr-clean-01", "text": "Merci pour ton aide, j'apprécie beaucoup.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-02", "text": "Quand même, il aurait pu nous prévenir.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-03", "text": "Je vous envoie le document demain, comme convenu.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-04", "text": "Envoie-moi le rapport avant vendredi, s'il te plaît.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-05", "text": "Quelle est ton adresse mail ? Je t'envoie l'invitation.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-06", "text": "Merci de votre réponse rapide.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-07", "text": "Je voudrais un rendez-vous avec le docteur, si possible le matin.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-08", "text": "On se voit demain au bureau ?", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-09", "text": "« C'est une excellente nouvelle », a-t-elle répondu.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-10", "text": "Après avoir fini le projet, nous sommes partis en vacances.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-11", "text": "Il faut que nous parlions de ce problème.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-clean-12", "text": "Les résultats sont meilleurs que prévu.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["clean"]}
+{"id": "fr-mixed-01", "text": "J'ai envoyé le feedback au client après le call.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["mixed"]}
+{"id": "fr-mixed-02", "text": "Comme on dit en anglais, \"better late than never\".", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["mixed"]}
+{"id": "fr-mixed-03", "text": "Je suis aller au meeting ce matin.", "issues": [{"original": "aller", "category": "correctness", "fix": ["allé"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["mixed"]}
+{"id": "fr-mixed-04", "text": "See you tomorrow!\n\nÀ demain, et merci encore.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["mixed"]}
+{"id": "fr-mixed-05", "text": "The report is definately ready.\n\nJe te l'envoie ce soir.", "issues": [{"original": "definately", "category": "correctness", "fix": ["definitely"]}], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["mixed"]}
+{"id": "fr-unselected-01", "text": "Hasta mañana, gracias por todo.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["unselected"]}
+{"id": "fr-unselected-02", "text": "Obrigada pela atenção.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["unselected"]}
+{"id": "fr-unselected-03", "text": "Vielen Dank für Ihre Hilfe.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["unselected"]}
+{"id": "fr-unselected-04", "text": "Grazie mille, a domani!", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["unselected"]}
+{"id": "fr-unselected-05", "text": "Ok.", "issues": [], "languages": ["en-US", "fr"], "lang": "fr", "tags": ["unselected"]}
+{"id": "de-error-01", "text": "Ich habe das Packet gestern bekommen.", "issues": [{"original": "Packet", "category": "correctness", "fix": ["Paket"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-02", "text": "Wir treffen uns morgen um zehn uhr.", "issues": [{"original": "uhr", "category": "correctness", "fix": ["Uhr"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-03", "text": "Ich weis nicht, ob er kommt.", "issues": [{"original": "weis", "category": "correctness", "fix": ["weiß"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-04", "text": "Ich glaube, das er recht hat.", "issues": [{"original": "das", "category": "correctness", "fix": ["dass"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-05", "text": "Er hat mir garnicht geantwortet.", "issues": [{"original": "garnicht", "category": "correctness", "fix": ["gar nicht"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-06", "text": "Kannst du mir bitte das Dokument schiken?", "issues": [{"original": "schiken", "category": "correctness", "fix": ["schicken"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-07", "text": "Die Kinder spielt im Garten.", "issues": [{"original": "spielt", "category": "correctness", "fix": ["spielen"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-08", "text": "Ich bin gestern nach Berlin gefahrt.", "issues": [{"original": "gefahrt", "category": "correctness", "fix": ["gefahren"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-09", "text": "Er ist größer wie sein Bruder.", "issues": [{"original": "wie", "category": "correctness", "fix": ["als"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-10", "text": "Seid wann wohnst du hier?", "issues": [{"original": "Seid", "category": "correctness", "fix": ["Seit"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-11", "text": "Wir haben uns sehr über das Geschenk gefreut, vielen dank!", "issues": [{"original": "dank", "category": "correctness", "fix": ["Dank"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-12", "text": "Sie hat das Buch in ihrem Tasche.", "issues": [{"original": "ihrem", "category": "correctness", "fix": ["ihrer"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-13", "text": "Ich habe keine Zeit, desshalb komme ich später.", "issues": [{"original": "desshalb", "category": "correctness", "fix": ["deshalb"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-14", "text": "Morgen gehe ich zum Artzt.", "issues": [{"original": "Artzt", "category": "correctness", "fix": ["Arzt"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-15", "text": "Wir sind gestern ins Kino gegangen und hatten viel spass.", "issues": [{"original": "spass", "category": "correctness", "fix": ["Spaß"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-16", "text": "Ich wünsche dir alles gute zum Geburtstag.", "issues": [{"original": "gute", "category": "correctness", "fix": ["Gute"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-error-17", "text": "Hast du die E-mail von gestern gelesen?", "issues": [{"original": "E-mail", "category": "correctness", "fix": ["E-Mail"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["error"]}
+{"id": "de-clean-01", "text": "Das Auto, das ich gekauft habe, ist rot.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-02", "text": "Das ist der Mann, den ich gestern gesehen habe.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-03", "text": "Der Termin wurde auf nächsten Montag verschoben, weil der Chef krank ist.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-04", "text": "Ich bin mir nicht sicher, ob das stimmt.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-05", "text": "Könnten Sie mir bitte die Unterlagen bis Freitag schicken?", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-06", "text": "Wir müssen das Problem so schnell wie möglich lösen.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-07", "text": "Die Straße war wegen der Bauarbeiten gesperrt.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-08", "text": "Danke für deine Nachricht, ich melde mich morgen.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-09", "text": "„Das ist eine gute Idee“, sagte sie.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-10", "text": "Am Wochenende fahren wir an den See.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-11", "text": "Ich hätte gern einen Kaffee mit Milch.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-clean-12", "text": "Es tut mir leid, dass ich zu spät bin.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["clean"]}
+{"id": "de-mixed-01", "text": "Kannst du mir das Feedback bis morgen schicken?", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["mixed"]}
+{"id": "de-mixed-02", "text": "Wir haben heute ein Meeting mit dem Team.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["mixed"]}
+{"id": "de-mixed-03", "text": "Er sagte: „See you later“, und ging nach Hause.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["mixed"]}
+{"id": "de-mixed-04", "text": "Thanks, see you on Monday.\n\nBis Montag, und danke für die Hilfe!", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["mixed"]}
+{"id": "de-mixed-05", "text": "Ich habe das Meeting vergesen.", "issues": [{"original": "vergesen", "category": "correctness", "fix": ["vergessen"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["mixed"]}
+{"id": "de-mixed-06", "text": "We will recieve the files today.\n\nIch melde mich später.", "issues": [{"original": "recieve", "category": "correctness", "fix": ["receive"]}], "languages": ["en-US", "de"], "lang": "de", "tags": ["mixed"]}
+{"id": "de-unselected-01", "text": "Gracias por todo, hasta pronto.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["unselected"]}
+{"id": "de-unselected-02", "text": "Merci beaucoup pour votre aide.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["unselected"]}
+{"id": "de-unselected-03", "text": "Obrigado, até logo!", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["unselected"]}
+{"id": "de-unselected-04", "text": "Ci vediamo domani alle nove.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["unselected"]}
+{"id": "de-unselected-05", "text": "Ok, danke.", "issues": [], "languages": ["en-US", "de"], "lang": "de", "tags": ["unselected"]}
+{"id": "it-error-01", "text": "Domani andiamo al mare perche fa caldo.", "issues": [{"original": "perche", "category": "correctness", "fix": ["perché"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-02", "text": "Non sò cosa fare.", "issues": [{"original": "sò", "category": "correctness", "fix": ["so"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-03", "text": "Qual'è il tuo nome?", "issues": [{"original": "Qual'è", "category": "correctness", "fix": ["Qual è"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-04", "text": "Un'amico mi ha aiutato con il trasloco.", "issues": [{"original": "Un'amico", "category": "correctness", "fix": ["Un amico"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-05", "text": "Ce un problema con la stampante.", "issues": [{"original": "Ce", "category": "correctness", "fix": ["C'è"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-06", "text": "Se avrei tempo, verrei con te.", "issues": [{"original": "avrei", "category": "correctness", "fix": ["avessi"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-07", "text": "Le ragazze sono arrivati tardi.", "issues": [{"original": "arrivati", "category": "correctness", "fix": ["arrivate"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-08", "text": "Ieri sono andato al cinema con i miei amici, è stato bellisimo.", "issues": [{"original": "bellisimo", "category": "correctness", "fix": ["bellissimo"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-09", "text": "Ho mangiato troppo, mi fà male la pancia.", "issues": [{"original": "fà", "category": "correctness", "fix": ["fa"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-10", "text": "La riunione e stata rimandata a lunedì.", "issues": [{"original": "e", "category": "correctness", "fix": ["è"], "occurrence": 2}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-11", "text": "Vorrei un'appuntamento per giovedì.", "issues": [{"original": "un'appuntamento", "category": "correctness", "fix": ["un appuntamento"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-12", "text": "Ho comprato un pò di pane.", "issues": [{"original": "pò", "category": "correctness", "fix": ["po'"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-13", "text": "I bambini giocava nel parco.", "issues": [{"original": "giocava", "category": "correctness", "fix": ["giocavano"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-14", "text": "Abbiamo bisogno di più tempo per finire il progietto.", "issues": [{"original": "progietto", "category": "correctness", "fix": ["progetto"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-15", "text": "Spero che tu stai bene.", "issues": [{"original": "stai", "category": "correctness", "fix": ["stia"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-16", "text": "Lui a detto che arriva domani.", "issues": [{"original": "a", "category": "correctness", "fix": ["ha"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-error-17", "text": "Mi dispiace, non posso venire perchè sono malato.", "issues": [{"original": "perchè", "category": "correctness", "fix": ["perché"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["error"]}
+{"id": "it-clean-01", "text": "Non ho visto nessuno alla festa.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-02", "text": "Gli studenti hanno studiato molto per l'esame.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-03", "text": "Ti mando il file appena lo finisco.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-04", "text": "Il dottore mi ha detto di riposare per qualche giorno.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-05", "text": "Sono molto contento di vederti!", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-06", "text": "Qualcuno ha visto le mie chiavi?", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-07", "text": "Se avessi saputo, sarei venuto prima.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-08", "text": "Domani c'è lo sciopero dei treni, quindi lavoro da casa.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-09", "text": "Qual è la differenza tra questi due modelli?", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-10", "text": "«Va bene», ha detto, «ci vediamo domani».", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-11", "text": "Un po' di pazienza e il problema si risolve.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-clean-12", "text": "Dopo cena siamo andati a fare una passeggiata in centro.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["clean"]}
+{"id": "it-mixed-01", "text": "Ti mando il feedback dopo la call di oggi.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["mixed"]}
+{"id": "it-mixed-02", "text": "Il nostro motto è \"move fast\", ma con attenzione.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["mixed"]}
+{"id": "it-mixed-03", "text": "Ho finito il report, ma non sò se è giusto.", "issues": [{"original": "sò", "category": "correctness", "fix": ["so"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["mixed"]}
+{"id": "it-mixed-04", "text": "Thanks for your help!\n\nGrazie ancora, a presto.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["mixed"]}
+{"id": "it-mixed-05", "text": "Their going to love it.\n\nCi vediamo venerdì.", "issues": [{"original": "Their", "category": "correctness", "fix": ["They're", "They are"]}], "languages": ["en-US", "it"], "lang": "it", "tags": ["mixed"]}
+{"id": "it-unselected-01", "text": "Muchas gracias, nos vemos mañana.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["unselected"]}
+{"id": "it-unselected-02", "text": "Merci, à bientôt !", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["unselected"]}
+{"id": "it-unselected-03", "text": "Até amanhã, obrigado.", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["unselected"]}
+{"id": "it-unselected-04", "text": "Bis bald und danke!", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["unselected"]}
+{"id": "it-unselected-05", "text": "Ciao!", "issues": [], "languages": ["en-US", "it"], "lang": "it", "tags": ["unselected"]}

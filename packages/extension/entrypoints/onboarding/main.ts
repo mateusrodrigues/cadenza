@@ -4,8 +4,10 @@ import {
   type ProviderConfig,
   type ProviderPreset,
 } from '@cadenza/providers';
+import type { WritingLanguage } from '@cadenza/shared';
 import { browser } from 'wxt/browser';
 import { explainError } from '../../lib/connect';
+import { languagePicker } from '../../lib/language-picker';
 import type {
   ListModelsResponse,
   PageMessage,
@@ -14,10 +16,17 @@ import type {
 } from '../../lib/messages';
 import { showSmallModelWarning } from '../../lib/model-size';
 import { FieldSession } from '../../lib/session';
-import { newProvider, type SavedProvider, updateSettings } from '../../lib/settings';
+import { loadSettings, newProvider, type SavedProvider, updateSettings } from '../../lib/settings';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const steps = ['step-choose', 'step-hosted', 'step-local', 'step-model', 'step-done'] as const;
+const steps = [
+  'step-languages',
+  'step-choose',
+  'step-hosted',
+  'step-local',
+  'step-model',
+  'step-done',
+] as const;
 type Step = (typeof steps)[number];
 
 const HOSTED = PRESETS.filter((p) => !p.local && p.id !== 'custom');
@@ -67,6 +76,24 @@ function showError(error: WorkerError, retry: () => Promise<void>) {
     if (failed) return say(failed, 'error');
     await retry();
   };
+}
+
+// ---- Languages ----------------------------------------------------------------------------
+
+async function setUpLanguages() {
+  // A new install starts from the shared default (the browser's languages plus English), so this
+  // shows that until the user saves their own choice here or in Settings.
+  let chosen: WritingLanguage[] = (await loadSettings()).languages;
+  languagePicker($('language-rows'), chosen, (languages) => {
+    chosen = languages;
+  });
+  $('languages-next').addEventListener('click', async () => {
+    await updateSettings((s) => {
+      s.languages = chosen;
+    });
+    show('step-choose');
+    $('choose-hosted').focus();
+  });
 }
 
 // ---- Hosted --------------------------------------------------------------------------------
@@ -245,6 +272,7 @@ async function finish() {
 // ---- Wiring --------------------------------------------------------------------------------
 
 function init() {
+  void setUpLanguages();
   setUpHosted();
   setUpLocal();
   $('choose-hosted').addEventListener('click', () => {
@@ -258,7 +286,9 @@ function init() {
   for (const b of document.querySelectorAll<HTMLButtonElement>('button.back')) {
     b.addEventListener('click', () => {
       const from = steps.find((s) => !$(s).hidden);
-      show(from === 'step-model' ? back : 'step-choose');
+      show(
+        from === 'step-model' ? back : from === 'step-choose' ? 'step-languages' : 'step-choose',
+      );
     });
   }
   $('model').addEventListener('change', syncModelWarning);

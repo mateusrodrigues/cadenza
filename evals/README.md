@@ -27,6 +27,12 @@ uninstalled.
   spelling under `"dialect": "en-GB"`, informal chat.
 - `inject-*` samples contain instructions aimed at the model; it must ignore them.
 
+`corpus-languages.jsonl` holds the samples in the other writing languages, in the same format
+plus `lang` (the set it is reported under: `pt-BR`, `pt-PT`, `es`, `fr`, `de`, `it`) and
+`languages` (what is selected in settings when it is checked, for example `["en-US", "es"]`).
+Tags: `error`, `clean`, `mixed` (two languages in a sample) and `unselected` (written in a
+language that isn't selected: every suggestion is a false positive).
+
 `npm test` checks that every label is found in its text and that a model returning exactly
 the labeled fixes scores 100%.
 
@@ -72,4 +78,8 @@ editing labels), `--reasoning-effort none` (OpenAI-compatible presets only: send
 `--temperature T` (OpenAI-compatible presets only: replace the engine's output limit and the
 provider's temperature). The extension never sends any of these. `--thinking on|off` runs the
 checks the way the extension does with its thinking switch for a model that thinks.
+`--lang pt-BR,es` runs only those language sets (`en` is `corpus.jsonl`); `--languages
+en-US,pt-BR` sets the selection for samples that don't set their own (the sample's English
+variant still wins).
+Runs over more than one language set also print and save results per set (`byLanguage`).
 Results go to `evals/results/` (not committed); summaries worth keeping go in `docs/evals.md`.

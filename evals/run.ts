@@ -9,6 +9,8 @@
  *   … --max-tokens 8192                  (OpenAI-compatible only, overrides the output limit)
  *   … --temperature 1                    (OpenAI-compatible only, overrides local temperature 0)
  *   … --thinking on|off                  (what the extension sends with the thinking switch)
+ *   … --lang pt-BR,es                    (only these language sets; "en" is the English corpus)
+ *   … --languages en-US,pt-BR            (selection for samples that don't set their own)
  *
  * The API key is read only from CADENZA_EVAL_API_KEY, never from the command line.
  * Results are saved after every sample; --resume <file> continues an interrupted run.
@@ -29,8 +31,15 @@ import {
   ProviderError,
   type ThinkingMode,
 } from '@cadenza/providers';
-import { CATEGORY_IDS, type CheckSettings, type Goals } from '@cadenza/shared';
-import { loadCorpus, type Sample } from './corpus.js';
+import {
+  CATEGORY_IDS,
+  type CheckSettings,
+  type Goals,
+  isValidLanguageSelection,
+  normalizeLanguages,
+  type WritingLanguage,
+} from '@cadenza/shared';
+import { loadCorpus, type Sample, sampleLang } from './corpus.js';
 import { type SampleResult, type Summary, summarize } from './score.js';
 
 interface RunFile {
@@ -53,9 +62,15 @@ interface RunFile {
     temperature?: number;
     /** The extension's thinking switch for a model seen thinking (absent: not seen thinking). */
     thinking?: ThinkingMode;
+    /** Language sets run (--lang); absent: all. */
+    lang?: string[];
+    /** Selection for samples without their own (--languages); absent: the sample's dialect. */
+    languages?: WritingLanguage[];
   };
   results: SampleResult[];
   summary?: Summary;
+  /** The same, for each language set ("en" is the English corpus). */
+  byLanguage?: Record<string, Summary>;
 }
 
 const { values: args } = parseArgs({
@@ -85,6 +100,10 @@ const { values: args } = parseArgs({
     temperature: { type: 'string' },
     /** The extension's thinking switch: on or off. Absent: as for a model not seen thinking. */
     thinking: { type: 'string' },
+    /** Only these language sets, comma-separated: en (the English corpus), pt-BR, es, … */
+    lang: { type: 'string' },
+    /** Languages selected for samples that don't set their own, e.g. en-US,pt-BR. */
+    languages: { type: 'string' },
   },
 });
 
@@ -101,7 +120,7 @@ if (args.rescore) {
       r.dropped = stats.dropped;
     }
   }
-  run.summary = summarize(corpus, run.results);
+  summarizeRun(run);
   writeFileSync(args.rescore, `${JSON.stringify(run, null, 1)}\n`);
   printSummary(run);
   process.exit(0);
@@ -139,6 +158,7 @@ const provider =
 const done = new Set(run.results.map((r) => r.id));
 let todo = corpus.filter((s) => !done.has(s.id));
 if (run.meta.filter) todo = todo.filter((s) => s.id.startsWith(run.meta.filter ?? ''));
+if (run.meta.lang) todo = todo.filter((s) => run.meta.lang?.includes(sampleLang(s)));
 if (run.meta.every) todo = todo.filter((s) => inSlice(s, run.meta.every ?? 1));
 if (args.limit) todo = todo.slice(0, Number(args.limit));
 mkdirSync(dirname(outPath), { recursive: true });
@@ -161,7 +181,7 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: Number(args.concurrency) }, worker));
-run.summary = summarize(corpus, run.results);
+summarizeRun(run);
 save();
 printSummary(run);
 
@@ -188,9 +208,42 @@ function newRun(): RunFile {
       ...(args['max-tokens'] ? { maxTokens: Number(args['max-tokens']) } : {}),
       ...(args.temperature !== undefined ? { temperature: Number(args.temperature) } : {}),
       ...(args.thinking ? { thinking: parseThinking(args.thinking) } : {}),
+      ...(args.lang ? { lang: args.lang.split(',').map((l) => l.trim()) } : {}),
+      ...(args.languages ? { languages: parseLanguages(args.languages) } : {}),
     },
     results: [],
   };
+}
+
+function parseLanguages(value: string): WritingLanguage[] {
+  const langs = value.split(',').map((l) => l.trim());
+  if (!isValidLanguageSelection(langs)) {
+    throw new Error('--languages: known ids, at most one variant per language, e.g. en-US,pt-BR');
+  }
+  return langs;
+}
+
+/** What a sample is checked with: its own selection, else --languages, else its dialect. */
+function languagesFor(sample: Sample): WritingLanguage[] {
+  if (sample.languages) return sample.languages;
+  const dialect = sample.dialect ?? 'en-US';
+  // The sample's English variant wins over the one in --languages.
+  return run.meta.languages ? normalizeLanguages([dialect, ...run.meta.languages]) : [dialect];
+}
+
+function summarizeRun(r: RunFile): void {
+  r.summary = summarize(corpus, r.results);
+  const langOf = new Map(corpus.map((s) => [s.id, sampleLang(s)]));
+  const langs = [...new Set(r.results.map((x) => langOf.get(x.id) ?? 'en'))];
+  r.byLanguage = Object.fromEntries(
+    langs.map((l) => [
+      l,
+      summarize(
+        corpus,
+        r.results.filter((x) => langOf.get(x.id) === l),
+      ),
+    ]),
+  );
 }
 
 function parseThinking(value: string): ThinkingMode {
@@ -243,7 +296,7 @@ function defaultOutPath(meta: RunFile['meta']): string {
 
 async function runSample(sample: Sample): Promise<SampleResult> {
   const settings: CheckSettings = {
-    dialect: sample.dialect ?? 'en-US',
+    languages: languagesFor(sample),
     categories: [...CATEGORY_IDS],
     explanations: run.meta.explanations,
     ...(run.meta.goals ? { goals: run.meta.goals } : {}),
@@ -282,8 +335,21 @@ function save() {
   writeFileSync(outPath, `${JSON.stringify(run, null, 1)}\n`);
 }
 
-function printSummary({ meta, summary }: RunFile) {
+function printSummary({ meta, summary, byLanguage }: RunFile) {
   if (!summary) return;
+  const langs = Object.entries(byLanguage ?? {});
+  if (langs.length > 1) {
+    const p = (v: number | null) => (v === null ? '–' : `${(v * 100).toFixed(0)}%`);
+    console.log('\nby language set:');
+    for (const [l, x] of langs) {
+      const r = x.recall.correctness;
+      console.log(
+        `  ${l.padEnd(6)} samples ${x.samples}, errors ${x.errors}, precision ${p(x.precision)} ` +
+          `(correctness ${p(x.correctnessPrecision)}), correctness found ${p(r.issues ? r.found / r.issues : null)} ` +
+          `/ fixed ${p(r.issues ? r.fixed / r.issues : null)} of ${r.issues}, clean fps ${x.cleanFps} in ${x.cleanWords} words`,
+      );
+    }
+  }
   const pct = (v: number | null) => (v === null ? '–' : `${(v * 100).toFixed(0)}%`);
   console.log(
     `\n${meta.preset} / ${meta.model} — prompt v${meta.promptVersion}, explanations ${meta.explanations ? 'on' : 'off'}` +
@@ -291,7 +357,8 @@ function printSummary({ meta, summary }: RunFile) {
       (meta.reasoningEffort ? `, reasoning_effort ${meta.reasoningEffort}` : '') +
       (meta.maxTokens ? `, max_tokens ${meta.maxTokens}` : '') +
       (meta.temperature !== undefined ? `, temperature ${meta.temperature}` : '') +
-      (meta.thinking ? `, thinking ${meta.thinking}` : ''),
+      (meta.thinking ? `, thinking ${meta.thinking}` : '') +
+      (meta.languages ? `, languages ${meta.languages.join(',')}` : ''),
   );
   console.log(
     `samples ${summary.samples}, errors ${summary.errors}, dropped items ${summary.dropped}`,

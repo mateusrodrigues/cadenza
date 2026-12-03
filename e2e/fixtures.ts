@@ -9,14 +9,17 @@ export const PAGE_URL = 'http://127.0.0.1:4173/';
 
 /** Launches Chromium with the built Cadenza extension loaded. */
 export const test = base.extend<{
+  /** Browser language the extension sees (navigator.languages); Chromium's default if unset. */
+  browserLocale: string | undefined;
   context: BrowserContext;
   worker: Worker;
   extensionId: string;
 }>({
-  // biome-ignore lint/correctness/noEmptyPattern: Playwright fixture signature
-  context: async ({}, use) => {
+  browserLocale: [undefined, { option: true }],
+  context: async ({ browserLocale }, use) => {
     const context = await chromium.launchPersistentContext('', {
       channel: 'chromium',
+      ...(browserLocale ? { locale: browserLocale } : {}),
       args: [`--disable-extensions-except=${EXTENSION_PATH}`, `--load-extension=${EXTENSION_PATH}`],
     });
     await use(context);
