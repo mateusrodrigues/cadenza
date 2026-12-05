@@ -532,7 +532,9 @@ keyboards. The checklist is `docs/testing.md`; results and bugs are recorded the
 - Chrome Web Store listing, icons, screenshots, privacy policy.
 - Permission justifications for review (content scripts on all sites, vendor API hosts,
   optional localhost).
-- Drafts (not yet submitted):
+- Version 1.0.0 is live in the Chrome Web Store:
+  https://chromewebstore.google.com/detail/cadenza/becphjljkjdaiplplopdmbibjpilgngn
+- Submission material:
   - `store/listing.md`: name, summary, category and description.
   - `store/privacy-policy.md`: the public policy, written from `docs/privacy.md`, effective
     November 26, 2026. Published at https://cadenza.mateus.tech/privacy.html
