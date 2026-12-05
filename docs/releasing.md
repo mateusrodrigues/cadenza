@@ -1,6 +1,7 @@
 # Releasing to the Chrome Web Store
 
-Status: **built, not yet used** (December 2, 2026). The one-time setup below comes first.
+Status: **set up** (December 5, 2026). A check-only run signed in and read 1.0.0 as published. 1.1.0
+will be the first release through it.
 
 Pushing a tag such as `v1.1.0` tests and builds that commit, waits for one approval, then submits
 the zip to the Chrome Web Store. Once the store approves it, it goes live without another step.
@@ -142,11 +143,13 @@ before any real release. Once `release.yml` is on `main`:
 
 ## Before 1.1.0
 
-- `store/listing.md` and `website/index.html` still say Cadenza checks English only. `main` now
-  checks more languages. Update both, and the live listing in the dashboard.
-- The listing is live, but `README.md` says it isn't, and `data-store-url` in `website/index.html`
-  is empty.
-- `docs/testing.md` still has 45 unticked checks.
+- The listing text for writing languages is in draft PR #12. Merge it only once 1.1.0 is live,
+  because the website deploys as soon as it reaches `main`.
+- Paste #12's listing description into the dashboard before you approve. Listing edits are part of
+  the store's draft, so they should go out with the new version. Check that the dashboard shows
+  them in the pending submission.
+- In `docs/testing.md`, run "Updates" from 1.0.0 with English (UK) set: 1.1.0 moves that setting
+  to the language picker.
 
 ## When something goes wrong
 
