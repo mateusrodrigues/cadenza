@@ -62,7 +62,8 @@ English
 >
 > MAKE IT YOURS
 >
-> • American, British, Canadian or Australian English
+> • Write in English, Portuguese, Spanish, French, German or Italian, or in several of them
+> • American, British, Canadian or Australian English; Brazilian or European Portuguese
 > • Choose which kinds of suggestions you see, and the formality and readers you're writing for
 > • Choose where Cadenza checks: single-line text fields, text areas, rich editors, or any mix
 > • A personal dictionary for names and terms
