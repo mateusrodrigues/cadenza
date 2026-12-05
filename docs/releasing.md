@@ -142,10 +142,8 @@ before any real release. Once `release.yml` is on `main`:
 
 ## Before 1.1.0
 
-- `store/listing.md` and `website/index.html` still say Cadenza checks English only. `main` now
-  checks more languages. Update both, and the live listing in the dashboard.
-- The listing is live, but `README.md` says it isn't, and `data-store-url` in `website/index.html`
-  is empty.
+- Paste the description in `store/listing.md` into the live listing in the dashboard. The store
+  API can't edit listings.
 - `docs/testing.md` still has 45 unticked checks.
 
 ## When something goes wrong
