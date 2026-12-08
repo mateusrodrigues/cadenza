@@ -143,8 +143,6 @@ before any real release. Once `release.yml` is on `main`:
 
 ## Before 1.1.0
 
-- The listing text for writing languages is in draft PR #12. Merge it only once 1.1.0 is live,
-  because the website deploys as soon as it reaches `main`.
 - Paste #12's listing description into the dashboard before you approve. Listing edits are part of
   the store's draft, so they should go out with the new version. Check that the dashboard shows
   them in the pending submission.
